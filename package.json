@@ -1,0 +1,1 @@
+{"dependencies":{"@neondatabase/serverless":"^0.10.4","nodemailer":"^6.9.14"},"name":"emily-booking-api","private":true,"type":"module"}

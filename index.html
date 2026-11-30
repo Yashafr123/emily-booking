@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emily — מניקור בכרמיאל | Маникюр в Кармиэле</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5F0; --card:#FFFFFF; --ink:#33272B; --muted:#8A757C;
+  --accent:#A8566A; --accent-dark:#8C4155; --accent2:#C98A97;
+  --soft:#F6E7EA; --line:#EAD9DD; --ok:#3E7C4F; --danger:#B3382E;
+  --shadow:0 6px 24px rgba(140,65,85,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Heebo','Segoe UI',Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55;}
+h1,h2,h3{font-family:'Playfair Display','Frank Ruhl Libre','Heebo',serif; font-weight:700; line-height:1.2;}
+.sec-title{position:relative; padding-bottom:12px;}
+.sec-title::after{content:""; position:absolute; bottom:0; inset-inline-start:0; width:68px; height:3.5px; border-radius:3px; background:linear-gradient(90deg,var(--accent),#D9B36A);}
+.hero h1{position:relative; padding-bottom:16px;}
+.hero h1::after{content:""; position:absolute; bottom:0; inset-inline-start:0; width:84px; height:4px; border-radius:3px; background:linear-gradient(90deg,var(--accent),#D9B36A,var(--accent2));}
+#view-home p[data-i18n="about_text"]::first-letter{font-family:'Playfair Display','Frank Ruhl Libre',serif; font-size:46px; font-weight:700; color:var(--accent); float:inline-start; line-height:.85; padding-inline-end:8px; padding-top:4px;}
+button{font-family:inherit; cursor:pointer;}
+input{font-family:inherit;}
+.wrap{max-width:1060px; margin:0 auto; padding:0 22px;}
+
+/* demo ribbon */
+.ribbon{background:#33272B; color:#F6E7EA; text-align:center; font-size:13px; padding:7px 12px; position:relative; z-index:2;}
+.bgword{position:fixed; inset:-12%; z-index:0; pointer-events:none; overflow:hidden; display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:30px 6px; align-content:space-around; transform:rotate(-13deg); user-select:none;}
+.bgword span{font-family:'Playfair Display','Frank Ruhl Libre',serif; font-style:italic; font-weight:700; font-size:34px; line-height:1; color:rgba(168,86,106,.13); white-space:nowrap; text-align:center;}
+.bgword span.alt{color:rgba(168,86,106,.075);}
+main{position:relative; z-index:1;}
+footer{z-index:1;}
+footer::after{content:"Emily"; position:absolute; bottom:-24px; inset-inline-end:4px; font-family:'Playfair Display','Frank Ruhl Libre',serif; font-style:italic; font-weight:700; font-size:130px; line-height:1; color:rgba(255,255,255,.05); pointer-events:none; user-select:none;}
+
+/* header */
+header{position:sticky; top:0; z-index:50; overflow:hidden; background:linear-gradient(180deg,rgba(253,249,245,.97),rgba(248,237,239,.94)); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); box-shadow:0 4px 20px rgba(140,65,85,.06);}
+.pat{position:absolute; inset:-14%; display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:15px 4px; align-content:space-around; transform:rotate(-13deg); pointer-events:none; user-select:none;}
+.pat span{font-family:'Playfair Display','Frank Ruhl Libre',serif; font-style:italic; font-weight:700; line-height:1; white-space:nowrap; text-align:center;}
+.pat-head span{font-size:17px; color:rgba(168,86,106,.11);}
+.pat-head span.alt{color:rgba(168,86,106,.06);}
+.pat-foot span{font-size:24px; color:rgba(255,255,255,.06);}
+.pat-foot span.alt{color:rgba(255,255,255,.032);}
+.header-in{position:relative; z-index:1;}
+header::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:linear-gradient(90deg,var(--accent),#D9B36A 50%,var(--accent2));}
+.header-in{display:flex; align-items:center; gap:14px; padding:12px 0;}
+.logo{display:flex; align-items:center; gap:11px; white-space:nowrap;}
+.mono{width:44px; height:44px; border-radius:50%; flex:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; font-family:'Playfair Display','Frank Ruhl Libre',serif; font-size:24px; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 16px rgba(168,86,106,.40), inset 0 0 0 2px rgba(255,255,255,.35);}
+.wordmark{font-family:'Playfair Display','Frank Ruhl Libre',serif; font-size:26px; font-weight:700; color:var(--accent-dark); line-height:1;}
+.wordmark small{display:block; font-family:'Heebo',sans-serif; font-size:10px; font-weight:500; color:var(--muted); letter-spacing:2.2px; text-transform:uppercase; margin-top:4px;}
+nav{display:flex; gap:6px; margin-inline-start:auto; flex-wrap:wrap; align-items:center;}
+nav button{background:linear-gradient(180deg,#FFFFFF,#FBEFF2); border:1px solid var(--line); height:42px; padding:8px 16px; border-radius:999px; font-size:15px; letter-spacing:.2px; color:var(--ink); display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(168,86,106,.16), inset 0 1px 0 #fff; transition:background .18s ease, color .18s ease, box-shadow .18s ease;}
+nav button:hover{background:linear-gradient(180deg,#FFF7F8,#F9E3E8);}
+nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; box-shadow:0 0 22px rgba(168,86,106,.45), inset 0 1px 0 rgba(255,255,255,.45);}
+.langbtn{background:linear-gradient(180deg,#FFFFFF,#FBEFF2); border:1.5px solid var(--line); border-radius:999px; min-height:42px; padding:8px 15px; font-size:14px; font-weight:500; letter-spacing:.2px; color:var(--accent-dark); white-space:nowrap; display:inline-flex; align-items:center; box-shadow:0 0 14px rgba(168,86,106,.16), inset 0 1px 0 #fff; transition:border-color .18s ease;}
+.langbtn:hover{border-color:var(--accent2);}
+
+/* hero */
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:center; padding:34px 0 10px;}
+.hero img{width:100%; height:100%; max-height:430px; object-fit:cover; border-radius:26px; box-shadow:var(--shadow);}
+.hero h1{font-size:42px; margin-bottom:12px;}
+.hero p{color:var(--muted); font-size:17px; margin-bottom:20px;}
+.cta{display:inline-flex; align-items:center; justify-content:center; min-height:54px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border:none; border-radius:999px; padding:14px 34px; font-size:17px; font-weight:500; letter-spacing:.3px; box-shadow:0 0 28px rgba(168,86,106,.45), inset 0 1px 0 rgba(255,255,255,.45);}
+.cta:hover{background:var(--accent-dark);}
+.hero .meta{margin-top:16px; font-size:14px; color:var(--muted);}
+
+/* sections */
+section{padding:30px 0;}
+.sec-title{font-size:29px; margin-bottom:6px;}
+.sec-sub{color:var(--muted); margin-bottom:18px;}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+.card h3{font-size:20px; margin-bottom:6px;}
+.price{font-size:26px; font-weight:700; color:var(--accent-dark); margin:8px 0 2px;}
+.dur{color:var(--muted); font-size:14px;}
+.note{background:var(--soft); border-radius:14px; padding:14px 18px; font-size:15px; margin-top:18px;}
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;}
+.step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; text-align:center;}
+.step .n{width:38px; height:38px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; margin:0 auto 10px;}
+.gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+.tile{aspect-ratio:1; border-radius:16px; overflow:hidden; padding:0; border:1px solid var(--line); box-shadow:var(--shadow); cursor:zoom-in; background:#F3D9DE;}
+.tile img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease;}
+.tile:hover img{transform:scale(1.05);}
+.photo-full{width:100%; border-radius:20px; box-shadow:var(--shadow); margin-top:16px; display:block;}
+.cta-band{position:relative; border-radius:26px; overflow:hidden; margin:36px 0 8px; min-height:320px; display:flex; align-items:flex-end; box-shadow:var(--shadow);}
+.cta-band>img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%;}
+.cta-band::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(38,20,27,.05) 30%, rgba(38,20,27,.82));}
+.cta-band-in{position:relative; z-index:1; padding:28px;}
+.cta-band-in h2{color:#fff; font-size:31px; margin-bottom:8px;}
+.cta-band-in p{color:rgba(255,255,255,.88); margin-bottom:18px; font-size:16px;}
+.socrow{display:flex; gap:12px; justify-content:center; margin-top:20px;}
+.soc{width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; text-decoration:none; background:rgba(255,255,255,.07); border:1.5px solid rgba(217,179,106,.45); box-shadow:0 0 16px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.15);}
+
+/* booking */
+.chips{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:22px;}
+.chip{border:1.5px solid var(--line); background:linear-gradient(180deg,#FFFFFF,#FBF0F2); border-radius:16px; padding:12px 16px; text-align:start; min-height:66px; display:flex; flex-direction:column; justify-content:center; gap:2px; width:100%; box-shadow:0 0 12px rgba(168,86,106,.12), inset 0 1px 0 #fff;}
+.chip b{display:block; font-size:16px; letter-spacing:.2px;}
+.chip span{color:var(--muted); font-size:13px;}
+.chip.sel{border-color:transparent; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 0 22px rgba(168,86,106,.45), inset 0 1px 0 rgba(255,255,255,.45);}
+.chip.sel span{color:rgba(255,255,255,.85);}
+.slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:10px; margin-bottom:22px;}
+.slot{border:1.5px solid var(--line); background:linear-gradient(180deg,#FFFFFF,#FBF0F2); border-radius:999px; min-height:50px; padding:10px 8px; font-size:16px; letter-spacing:.3px; width:100%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px rgba(168,86,106,.12), inset 0 1px 0 #fff;}
+.slot.sel{background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; box-shadow:0 0 22px rgba(168,86,106,.45), inset 0 1px 0 rgba(255,255,255,.45);}
+.daypill{text-align:center; align-items:center;}
+.daypill b{font-size:17px;}
+.summarybar{background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:13px 16px; font-size:15px; margin-bottom:16px;}
+.summarybar b{color:var(--accent-dark);}
+form.bookform{display:grid; gap:12px; max-width:440px;}
+form.bookform .cta{width:100%;}
+form.bookform label{font-size:14px; color:var(--muted); display:grid; gap:5px;}
+form.bookform input{border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; font-size:16px; background:#fff; width:100%;}
+form.bookform input:focus{outline:none; border-color:var(--accent);}
+.step-label{font-weight:700; margin:20px 0 10px; font-size:17px;}
+.step-label::after{content:""; display:block; width:38px; height:2.5px; border-radius:2px; margin-top:5px; background:linear-gradient(90deg,var(--accent),#D9B36A);}
+.step-label:first-child{margin-top:0;}
+.empty{color:var(--muted); padding:14px 0;}
+.err{color:var(--danger); font-size:14px; min-height:20px;}
+.success{background:#EFF7F1; border:1px solid #CBE3D2; border-radius:var(--radius); padding:26px; text-align:center;}
+.success h3{color:var(--ok); font-size:24px; margin-bottom:8px;}
+
+/* lists */
+.bk{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:12px; display:flex; gap:12px; align-items:center; box-shadow:var(--shadow);}
+.bk .info{flex:1;}
+.bk .when{font-weight:700;}
+.bk .what{color:var(--muted); font-size:14px;}
+.badge{font-size:12px; border-radius:999px; padding:3px 10px; background:#E4F0E7; color:var(--ok);}
+.badge.off{background:#F7E3E0; color:var(--danger);}
+.btn-danger{background:linear-gradient(180deg,#FFFFFF,#FBEAE8); border:1.5px solid var(--danger); color:var(--danger); border-radius:999px; min-height:42px; padding:8px 16px; font-size:14px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; box-shadow:0 0 14px rgba(179,56,46,.18), inset 0 1px 0 #fff;}
+.btn-ghost{background:linear-gradient(180deg,#FFFFFF,#FBEFF2); border:1.5px solid var(--line); color:var(--ink); border-radius:999px; min-height:46px; padding:10px 20px; font-size:15px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 12px rgba(168,86,106,.14), inset 0 1px 0 #fff;}
+.card .mini-cta{margin-top:14px; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#fff; border-radius:999px; min-height:44px; padding:9px 18px; font-size:15px; letter-spacing:.3px; width:100%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 22px rgba(168,86,106,.42), inset 0 1px 0 rgba(255,255,255,.45);}
+.card .mini-cta:hover{filter:brightness(1.05);}
+
+/* footer */
+footer{background:radial-gradient(640px 240px at 50% -60px, rgba(201,138,151,.28), rgba(201,138,151,0) 70%), linear-gradient(160deg,#37262D,#22181C); color:#EFE3E6; margin-top:44px; position:relative; overflow:hidden;}
+footer::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),#D9B36A 50%,var(--accent2)); z-index:2;}
+footer .wrap{position:relative; z-index:1;}
+.f-water{position:absolute; inset-inline-end:-10px; bottom:6px; font-family:'Playfair Display','Frank Ruhl Libre',serif; font-style:italic; font-size:170px; line-height:1; color:rgba(255,255,255,.035); pointer-events:none; user-select:none;}
+.f-orn{grid-column:1/-1; text-align:center; color:#D9B36A; font-size:15px; letter-spacing:12px; margin-bottom:2px;}
+footer .mono{box-shadow:0 0 0 2px rgba(217,179,106,.40), 0 0 24px rgba(201,138,151,.55), inset 0 0 0 2px rgba(255,255,255,.35);}
+.f-col{background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:18px 18px 12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.05);}
+.f-ico{display:inline-flex; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); align-items:center; justify-content:center; font-size:14px; margin-inline-end:8px; vertical-align:-9px;}
+.f-dots{flex:1; border-bottom:2px dotted rgba(255,255,255,.25); margin:0 8px; position:relative; top:-4px;}
+.f-top{display:grid; grid-template-columns:1fr 1.9fr; gap:36px; padding:40px 0 28px;}
+footer .wordmark{color:#fff;}
+footer .wordmark small{color:#B9A3AA;}
+.f-tag{color:#D8C6CB; font-size:15px; margin:16px 0 20px; max-width:320px;}
+.f-cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.f-phone{display:inline-flex; align-items:center; min-height:54px; padding:10px 20px; border:1.5px solid rgba(255,255,255,.35); border-radius:999px; color:#fff; font-size:15px; text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.15);}
+.f-phone:hover{border-color:#D9B36A;}
+.f-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px;}
+footer h4{font-family:'Playfair Display','Frank Ruhl Libre',serif; color:#fff; font-size:17px; margin-bottom:12px; position:relative; padding-bottom:9px;}
+footer h4::after{content:""; position:absolute; bottom:0; inset-inline-start:0; width:34px; height:2.5px; border-radius:2px; background:linear-gradient(90deg,var(--accent2),#D9B36A);}
+.f-col p{font-size:14.5px; color:#D8C6CB; margin-bottom:9px;}
+.f-col a{color:#EFE3E6; text-decoration:none;}
+.f-col a:hover{color:#fff; text-decoration:underline;}
+.f-link{display:block; background:none; border:none; color:#D8C6CB; font-size:14.5px; padding:3.5px 0; text-align:start;}
+.f-link:hover{color:#fff;}
+.f-svc{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14.5px; color:#D8C6CB; padding:4.5px 0;}
+.f-svc b{color:#fff; font-weight:500; white-space:nowrap;}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14); padding:17px 0 24px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:13.5px; color:#B9A3AA;}
+.f-admin{background:none; border:none; color:#E7C88A; font-size:13.5px; margin-inline-start:auto; padding-bottom:3px; background-image:linear-gradient(90deg,var(--accent2),#D9B36A); background-repeat:no-repeat; background-size:100% 1.5px; background-position:0 100%;}
+.hidden{display:none !important;}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr; padding-top:20px;}
+  .hero h1{font-size:32px;}
+  .hero img{max-height:300px;}
+  .header-in{flex-wrap:wrap; row-gap:2px; padding:12px 4px 12px;}
+  .logo{margin-inline-start:2px;}
+  nav{order:3; flex:1 1 100%; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0 0;}
+  nav button{height:46px; width:100%; padding:6px 3px; font-size:13.5px; line-height:1.15; text-align:center;}
+  .langbtn{min-height:38px; padding:6px 13px; font-size:13px;}
+  .wordmark{font-size:21px;}
+  .wordmark small{letter-spacing:1.6px; font-size:9px;}
+  .mono{width:36px; height:36px; font-size:20px;}
+  .f-top{grid-template-columns:1fr; gap:26px; padding:32px 0 22px;}
+  .f-tag{max-width:none;}
+}
+
+/* footer v3 — centered composition */
+footer{background:radial-gradient(560px 200px at 50% -50px, rgba(201,138,151,.22), rgba(201,138,151,0) 70%), linear-gradient(165deg,#352229,#1F1519);}
+.f2-brand{text-align:center; padding:38px 0 4px; display:flex; flex-direction:column; align-items:center;}
+.f2-logo{justify-content:center;}
+.f2-tag{color:#D8C6CB; font-size:15px; margin:14px auto 20px; max-width:430px;}
+.f2-cta{justify-content:center;}
+.f2-orn{display:flex; align-items:center; gap:14px; max-width:520px; margin:28px auto 4px;}
+.f2-orn span{flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(217,179,106,.55),transparent);}
+.f2-orn i{color:#D9B36A; font-style:normal; font-size:14px;}
+.f2-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; padding:24px 0 30px; max-width:920px; margin:0 auto;}
+.f2-col{text-align:center;}
+footer .f2-col h4{display:inline-block;}
+footer .f2-col h4::after{left:0; right:0; margin:0 auto; inset-inline-start:auto;}
+.f2-row{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:11px; font-size:14.5px; color:#D8C6CB;}
+.f2-row .f-ico{margin-inline-end:0; flex:none;}
+.f2-txt{min-width:0;}
+.f2-mail{overflow-wrap:anywhere; font-size:13.5px;}
+.f2-col a{color:#EFE3E6; text-decoration:none;}
+.f2-col a:hover{color:#fff; text-decoration:underline;}
+.f2-line{font-size:14.5px; color:#D8C6CB; margin-bottom:10px; line-height:1.65;}
+footer .f-svc{max-width:280px; margin:0 auto;}
+.f2-bottom{border-top:1px solid rgba(255,255,255,.13); padding:16px 0 24px; display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:13.5px; color:#B9A3AA; text-align:center;}
+.f2-bottom .f-admin{margin-inline-start:0;}
+@media (max-width:760px){
+  .f2-grid{grid-template-columns:1fr; gap:26px; padding:20px 0 26px;}
+  .f2-brand{padding-top:32px;}
+}
+
+/* footer polish — aligned contact grid, tighter rhythm */
+.f2-brand{padding-top:34px;}
+.f2-orn{margin:22px auto 2px;}
+.f2-grid{gap:22px; padding:20px 0 26px;}
+.f2-col{max-width:340px; width:100%; margin:0 auto;}
+.f2-row{display:grid; grid-template-columns:34px 1fr; align-items:center; column-gap:12px; margin-bottom:12px;}
+.f2-row>*{justify-self:start;}
+.f2-row .f-ico{margin:0;}
+footer .f-svc{max-width:300px;}
+@media (max-width:760px){
+  .f2-col + .f2-col{border-top:1px solid rgba(255,255,255,.09); padding-top:22px;}
+}
+/* themes */
+:root{--btn1:#FFFFFF; --btn2:#FBF0F2; --head1:rgba(253,249,245,.97); --head2:rgba(248,237,239,.94); --pat:rgba(168,86,106,.13); --pat-alt:rgba(168,86,106,.075); --path:rgba(168,86,106,.11); --path-alt:rgba(168,86,106,.06); --okbg:#EFF7F1; --okline:#CBE3D2;}
+[data-theme="dark"]{--bg:#1D1418; --card:#2B1E24; --ink:#F3E6EA; --muted:#BFA0AB; --soft:#3A2730; --line:#4A323C; --shadow:0 6px 24px rgba(0,0,0,.40); --accent-dark:#E8A9BA; --btn1:#3B2B33; --btn2:#2C2027; --head1:rgba(40,27,33,.97); --head2:rgba(29,19,24,.95); --pat:rgba(232,169,186,.10); --pat-alt:rgba(232,169,186,.05); --path:rgba(232,169,186,.10); --path-alt:rgba(232,169,186,.05); --okbg:#1E3325; --okline:#2E4A37;}
+body{transition:background-color .35s ease, color .35s ease;}
+header{background:linear-gradient(180deg,var(--head1),var(--head2));}
+nav button,.langbtn,.chip,.slot,.btn-ghost{background:linear-gradient(180deg,var(--btn1),var(--btn2));}
+nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.chip.sel,.slot.sel{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+form.bookform input{background:var(--card); color:var(--ink);}
+.bgword span{color:var(--pat);}
+.bgword span.alt{color:var(--pat-alt);}
+.pat-head span{color:var(--path);}
+.pat-head span.alt{color:var(--path-alt);}
+.success{background:var(--okbg); border-color:var(--okline);}
+#themeToggle{font-size:17px; padding:8px 13px;}
+
+/* glossy buttons v2 — shine INSIDE the button, no outer second shape */
+button{-webkit-appearance:none; appearance:none;}
+nav button{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+nav button.active{border-color:rgba(140,65,85,.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(140,65,85,.20);}
+.langbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+.cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -12px 18px rgba(140,65,85,.22);}
+.chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+.chip.sel{border-color:rgba(140,65,85,.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(140,65,85,.20);}
+.slot{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+.slot.sel{border-color:rgba(140,65,85,.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(140,65,85,.20);}
+.btn-ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+.btn-danger{box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+.card .mini-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(140,65,85,.22);}
+.soc{box-shadow:inset 0 1px 0 rgba(255,255,255,.15);}
+.mono{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); border:2px solid rgba(168,86,106,.22);}
+footer .mono{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); border-color:rgba(217,179,106,.55);}
+[data-theme="dark"] nav button, [data-theme="dark"] .langbtn, [data-theme="dark"] .chip, [data-theme="dark"] .slot, [data-theme="dark"] .btn-ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+</style>
+</head>
+<body>
+<div class="bgword" id="bgword" aria-hidden="true"></div>
+
+<header>
+  <div class="pat pat-head" aria-hidden="true"></div>
+  <div class="wrap header-in">
+    <div class="logo"><span class="mono">E</span><span class="wordmark">Emily<small data-i18n="brand_sub"></small></span></div>
+    <nav>
+      <button data-nav="home" class="active" data-i18n="nav_home"></button>
+      <button data-nav="services" data-i18n="nav_services"></button>
+      <button data-nav="book" data-i18n="nav_book"></button>
+      <button data-nav="my" data-i18n="nav_my"></button>
+    </nav>
+    <button class="langbtn" id="langToggle">Русский</button>
+    <button class="langbtn" id="themeToggle" aria-label="Theme">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <div id="view-home">
+    <div class="hero">
+      <div>
+        <h1 data-i18n="hero_title"></h1>
+        <p data-i18n="hero_sub"></p>
+        <button class="cta" data-goto="book" data-i18n="hero_cta"></button>
+        <div class="meta" data-i18n="work_days_line"></div>
+      </div>
+      <img src="assets/hero.webp" alt="Emily manicure">
+    </div>
+
+    <section>
+      <h2 class="sec-title" data-i18n="about_title"></h2>
+      <p class="sec-sub" style="max-width:640px" data-i18n="about_text"></p>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-i18n="how_title"></h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><b data-i18n="how1_t"></b><p class="dur" data-i18n="how1_d"></p></div>
+        <div class="step"><div class="n">2</div><b data-i18n="how2_t"></b><p class="dur" data-i18n="how2_d"></p></div>
+        <div class="step"><div class="n">3</div><b data-i18n="how3_t"></b><p class="dur" data-i18n="how3_d"></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-i18n="gallery_title"></h2>
+      <p class="sec-sub" data-i18n="gallery_sub"></p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <div class="cta-band">
+      <img src="assets/gallery/g1.jpg" alt="">
+      <div class="cta-band-in">
+        <h2 data-i18n="cta2_title"></h2>
+        <p data-i18n="cta2_sub"></p>
+        <button class="cta" data-goto="book" data-i18n="hero_cta"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div id="view-services" class="hidden">
+    <section>
+      <h2 class="sec-title" data-i18n="services_title"></h2>
+      <p class="sec-sub" data-i18n="services_sub"></p>
+      <div class="cards" id="serviceCards"></div>
+      <div class="note" data-i18n="pay_note"></div>
+      <div class="note" data-i18n="days_note"></div>
+      <p style="margin-top:20px"><button class="cta" data-goto="book" data-i18n="hero_cta"></button></p>
+    </section>
+  </div>
+
+  <!-- BOOK -->
+  <div id="view-book" class="hidden">
+    <section>
+      <h2 class="sec-title" data-i18n="book_title"></h2>
+      <p class="sec-sub" data-i18n="book_sub"></p>
+      <div id="bookFlow">
+        <div class="step-label" data-i18n="step_service"></div>
+        <div class="chips" id="svcChips"></div>
+        <div id="dayBlock" class="hidden">
+          <div class="step-label" data-i18n="step_day"></div>
+          <div class="chips" id="dayChips"></div>
+        </div>
+        <div id="slotBlock" class="hidden">
+          <div class="step-label" data-i18n="step_time"></div>
+          <div class="slots" id="slotBtns"></div>
+        </div>
+        <div id="formBlock" class="hidden">
+          <div class="step-label" data-i18n="step_details"></div>
+          <div class="summarybar" id="selSummary"></div>
+          <form class="bookform" id="bookForm">
+            <label><span data-i18n="f_name"></span><input id="fName" required minlength="2" autocomplete="name"></label>
+            <label><span data-i18n="f_phone"></span><input id="fPhone" required inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX"></label>
+            <label><span data-i18n="f_email"></span><input id="fEmail" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
+            <div class="err" id="formErr"></div>
+            <button class="cta" type="submit" data-i18n="confirm_btn"></button>
+          </form>
+        </div>
+      </div>
+      <div id="bookSuccess" class="hidden"></div>
+    </section>
+  </div>
+
+  <!-- MY BOOKINGS -->
+  <div id="view-my" class="hidden">
+    <section>
+      <h2 class="sec-title" data-i18n="my_title"></h2>
+      <p class="sec-sub" data-i18n="my_sub"></p>
+      <div id="myList"></div>
+    </section>
+  </div>
+
+  <!-- PHOTO -->
+  <div id="view-photo" class="hidden">
+    <section>
+      <button class="btn-ghost" id="photoBack">← <span data-i18n="back_btn"></span></button>
+      <img id="photoImg" class="photo-full" alt="Emily nails">
+    </section>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="view-admin" class="hidden">
+    <section>
+      <h2 class="sec-title" data-i18n="admin_title"></h2>
+      <div id="adminGate">
+        <form class="bookform" id="adminForm">
+          <label><span data-i18n="admin_code"></span><input id="adminCode" type="password" autocomplete="off"></label>
+          <div class="err" id="adminErr"></div>
+          <button class="cta" type="submit" data-i18n="admin_enter"></button>
+        </form>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <p class="sec-sub" data-i18n="admin_sub"></p>
+        <div id="adminList"></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="pat pat-foot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="f2-brand">
+      <div class="logo f2-logo"><span class="mono">E</span><span class="wordmark">Emily<small data-i18n="brand_sub"></small></span></div>
+      <p class="f2-tag" data-i18n="f_tag"></p>
+      <div class="f-cta f2-cta">
+        <button class="cta" data-goto="book" data-i18n="hero_cta"></button>
+        <a class="f-phone" href="tel:+972538547092">📞 <span dir="ltr">+972 53-854-7092</span></a>
+      </div>
+      <div class="socrow">
+        <a class="soc" href="https://www.instagram.com/emilly.b111" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a class="soc" href="https://wa.me/972538547092" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        <a class="soc" href="tel:+972538547092" aria-label="Phone">📞</a>
+        <a class="soc" href="mailto:emilybakumenko@gmail.com" aria-label="Email">✉️</a>
+      </div>
+    </div>
+    <div class="f2-orn"><span></span><i>✦</i><span></span></div>
+    <div class="f2-grid">
+      <div class="f2-col">
+        <h4 data-i18n="f_contact"></h4>
+        <p class="f2-row"><span class="f-ico">📍</span><span class="f2-txt" data-i18n="city"></span></p>
+        <p class="f2-row"><span class="f-ico">📞</span><a class="f2-txt" href="tel:+972538547092" dir="ltr">+972 53-854-7092</a></p>
+        <p class="f2-row"><span class="f-ico">✉️</span><a class="f2-txt f2-mail" href="mailto:emilybakumenko@gmail.com">emilybakumenko@gmail.com</a></p>
+        <p class="f2-row"><span class="f-ico">📷</span><a class="f2-txt" href="https://www.instagram.com/emilly.b111" target="_blank" rel="noopener" dir="ltr">@emilly.b111</a></p>
+      </div>
+      <div class="f2-col">
+        <h4 data-i18n="f_hours"></h4>
+        <p class="f2-line" data-i18n="work_days_line"></p>
+        <p class="f2-line" data-i18n="pay_note"></p>
+      </div>
+      <div class="f2-col">
+        <h4 data-i18n="f_services"></h4>
+        <div id="fServices"></div>
+      </div>
+    </div>
+    <div class="f2-bottom">
+      <span>© 2026 Emily · <span data-i18n="city"></span> · <span data-i18n="f_rights"></span></span>
+      <button class="f-admin" data-goto="admin" data-i18n="admin_link"></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ================= Config (mirrors the server config) =================
+const SERVICES = {
+  refill:   { price:100, minutes:150, he:"מילוי",            ru:"Коррекция (милуй)",   durHe:"2.5 שעות", durRu:"2,5 часа" },
+  building: { price:120, minutes:240, he:"בניית ציפורניים",  ru:"Наращивание ногтей", durHe:"4 שעות",   durRu:"4 часа" },
+  feet:     { price:30,  minutes:60,  he:"רגליים",           ru:"Педикюр (ноги)",     durHe:"שעה",      durRu:"1 час" },
+};
+const WORK_DAYS = [1,2,3];           // Mon, Tue, Wed
+const OPEN_MIN = 15*60, CLOSE_MIN = 21*60, STEP = 30, HORIZON = 14;
+const TZ = "Asia/Jerusalem";
+
+// ================= i18n =================
+const I18N = {
+he:{
+  demo_ribbon:"גרסת בדיקה — האתר עדיין לא הושק רשמית",
+  brand_sub:"מניקור · כרמיאל", nav_home:"בית", nav_services:"שירותים ומחירים", nav_book:"קביעת תור", nav_my:"התורים שלי",
+  hero_title:"ציפורניים יפות — בידיים טובות",
+  hero_sub:"אמילי מזמינה אותך למניקור, בניית ציפורניים ופדיקור בכרמיאל. קביעת תור אונליין — פשוט ומהיר.",
+  hero_cta:"לקביעת תור", work_days_line:"ימי קבלה: שני, שלישי, רביעי — החל מ־15:00",
+  about_title:"קצת על אמילי",
+  about_text:"אמילי עושה מניקור באהבה ובדייקנות. היא לא למדה בבית ספר לציפורניים — אבל יש לה המון לקוחות מרוצות שממליצות עליה שוב ושוב. עבודה נקייה, אווירה נעימה ותוצאה שמחזיקה.",
+  how_title:"איך זה עובד?", how1_t:"בוחרים שירות", how1_d:"מילוי, בנייה או פדיקור",
+  how2_t:"בוחרים יום ושעה", how2_d:"רק שעות פנויות באמת",
+  how3_t:"מגיעים ונהנים", how3_d:"התשלום במקום, במזומן",
+  gallery_title:"העבודות שלי", gallery_sub:"עבודות אמיתיות של אמילי — לחצו על תמונה להגדלה", gallery_soon:"בקרוב",
+  services_title:"שירותים ומחירים", services_sub:"מחירים סופיים — בלי הפתעות.",
+  pay_note:"💵 התשלום במקום בלבד, רצוי במזומן. אין תשלום באתר.",
+  days_note:"🗓 ימי קבלה: שני, שלישי ורביעי, החל מהשעה 15:00. כרמיאל.",
+  book_title:"קביעת תור", book_sub:"שלושה צעדים — והתור שלך.",
+  step_service:"1 · בחירת שירות", step_day:"2 · בחירת יום", step_time:"3 · בחירת שעה", step_details:"4 · הפרטים שלך",
+  f_name:"שם מלא", f_phone:"טלפון", f_email:"אימייל (לאישור התור)", confirm_btn:"אישור התור",
+  name_err:"נא למלא שם", phone_err:"נא למלא מספר טלפון תקין",
+  success_t:"התור נקבע! 🎉", success_d:"אמילי קיבלה את פרטי התור. נתראה בקרוב!",
+  again_btn:"קביעת תור נוסף", taken_err:"השעה הזו נתפסה הרגע — נא לבחור שעה אחרת",
+  no_slots:"אין שעות פנויות ביום הזה לשירות שנבחר",
+  my_title:"התורים שלי", my_sub:"התורים שקבעת מהמכשיר הזה.",
+  my_empty:"עדיין אין לך תורים. אפשר לקבוע תור בעמוד «קביעת תור».",
+  cancel_btn:"ביטול התור", st_booked:"פעיל", st_cancelled:"בוטל",
+  admin_link:"ניהול", admin_title:"פאנל ניהול — אמילי", admin_code:"קוד ניהול", admin_enter:"כניסה",
+  admin_sub:"כל התורים הקרובים (כולל מבוטלים, באפור).", admin_empty:"אין תורים קרובים.",
+  code_err:"קוד שגוי", city:"כרמיאל",
+  svc_word:"שירות", price_word:"מחיר", book_btn:"קביעת תור", your_choice:"הבחירה שלך:",
+  back_btn:"חזרה", cta2_title:"מוכנה לציפורניים מושלמות?", cta2_sub:"קבעי תור אונליין בכמה צעדים — התשלום במקום, במזומן.",
+  f_tag:"מניקור, בניית ציפורניים ופדיקור בכרמיאל — באהבה ובדייקנות.",
+  f_contact:"צור קשר", f_hours:"שעות קבלה", f_services:"שירותים", f_nav:"ניווט", f_rights:"כל הזכויות שמורות",
+},
+ru:{
+  demo_ribbon:"Тестовая версия — сайт ещё не запущен официально",
+  brand_sub:"маникюр · Кармиэль", nav_home:"Главная", nav_services:"Услуги и цены", nav_book:"Записаться", nav_my:"Мои записи",
+  hero_title:"Красивые ногти — в хороших руках",
+  hero_sub:"Эмили приглашает на маникюр, наращивание ногтей и педикюр в Кармиэле. Запись онлайн — просто и быстро.",
+  hero_cta:"Записаться", work_days_line:"Дни приёма: понедельник, вторник, среда — с 15:00",
+  about_title:"Немного об Эмили",
+  about_text:"Эмили делает маникюр с любовью и точностью. Она не училась в школе маникюра — но у неё множество довольных клиенток, которые рекомендуют её снова и снова. Аккуратная работа, приятная атмосфера и результат, который держится.",
+  how_title:"Как это работает?", how1_t:"Выбираете услугу", how1_d:"Коррекция, наращивание или педикюр",
+  how2_t:"Выбираете день и время", how2_d:"Только реально свободные часы",
+  how3_t:"Приходите и наслаждаетесь", how3_d:"Оплата на месте, наличными",
+  gallery_title:"Мои работы", gallery_sub:"Настоящие работы Эмили — нажмите на фото, чтобы увеличить", gallery_soon:"скоро",
+  services_title:"Услуги и цены", services_sub:"Цены окончательные — без сюрпризов.",
+  pay_note:"💵 Оплата только на месте, желательно наличными. Оплаты на сайте нет.",
+  days_note:"🗓 Дни приёма: понедельник, вторник и среда, с 15:00. Кармиэль.",
+  book_title:"Запись на приём", book_sub:"Три шага — и вы записаны.",
+  step_service:"1 · Выбор услуги", step_day:"2 · Выбор дня", step_time:"3 · Выбор времени", step_details:"4 · Ваши данные",
+  f_name:"Имя", f_phone:"Телефон", f_email:"Email (для подтверждения)", confirm_btn:"Подтвердить запись",
+  name_err:"Укажите имя", phone_err:"Укажите корректный номер телефона",
+  success_t:"Вы записаны! 🎉", success_d:"Эмили получила детали записи. До встречи!",
+  again_btn:"Ещё одна запись", taken_err:"Это время только что заняли — выберите другое",
+  no_slots:"На этот день нет свободного времени для выбранной услуги",
+  my_title:"Мои записи", my_sub:"Записи, сделанные с этого устройства.",
+  my_empty:"У вас пока нет записей. Записаться можно на странице «Записаться».",
+  cancel_btn:"Отменить запись", st_booked:"Активна", st_cancelled:"Отменена",
+  admin_link:"Панель Эмили", admin_title:"Панель управления — Эмили", admin_code:"Код управления", admin_enter:"Войти",
+  admin_sub:"Все ближайшие записи (отменённые — серым).", admin_empty:"Ближайших записей нет.",
+  code_err:"Неверный код", city:"Кармиэль",
+  svc_word:"Услуга", price_word:"Цена", book_btn:"Записаться", your_choice:"Ваш выбор:",
+  back_btn:"Назад", cta2_title:"Готова к красивым ногтям?", cta2_sub:"Запишись онлайн за пару шагов — оплата на месте, наличными.",
+  f_tag:"Маникюр, наращивание ногтей и педикюр в Кармиэле — с любовью и точностью.",
+  f_contact:"Контакты", f_hours:"Часы приёма", f_services:"Услуги", f_nav:"Навигация", f_rights:"Все права защищены",
+}};
+let lang = localStorage.getItem("emily_lang") || "he";
+const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.he[k] || k;
+const svcName = (key) => lang === "ru" ? SERVICES[key].ru : SERVICES[key].he;
+const svcDur  = (key) => lang === "ru" ? SERVICES[key].durRu : SERVICES[key].durHe;
+
+// ================= Jerusalem time helpers =================
+function todayInTz(){
+  const p = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const g=(x)=>p.find(q=>q.type===x).value; return `${g("year")}-${g("month")}-${g("day")}`;
+}
+function addDays(ds,n){ const [y,m,d]=ds.split("-").map(Number); const x=new Date(Date.UTC(y,m-1,d)+n*864e5);
+  const p=(v)=>String(v).padStart(2,"0"); return `${x.getUTCFullYear()}-${p(x.getUTCMonth()+1)}-${p(x.getUTCDate())}`; }
+function weekdayOf(ds){ const [y,m,d]=ds.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)).getUTCDay(); }
+function jerusalemToUtc(ds, mins){
+  const [y,mo,d]=ds.split("-").map(Number); const hh=Math.floor(mins/60), mi=mins%60;
+  let guess = Date.UTC(y,mo-1,d,hh,mi);
+  for(let i=0;i<2;i++){
+    const p = new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(guess));
+    const g=(x)=>Number(p.find(q=>q.type===x).value);
+    const asUtc = Date.UTC(g("year"),g("month")-1,g("day"),g("hour"),g("minute"),g("second"));
+    const corr = Date.UTC(y,mo-1,d,hh,mi) - (asUtc - guess);
+    if(corr===guess) break; guess = corr;
+  }
+  return new Date(guess);
+}
+function fmtDate(iso){ return new Intl.DateTimeFormat(lang==="he"?"he-IL":"ru-RU",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(new Date(iso)); }
+function fmtTime(iso){ return new Intl.DateTimeFormat(lang==="he"?"he-IL":"ru-RU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso)); }
+function fmtDayPill(ds){
+  const dt = jerusalemToUtc(ds, 12*60);
+  const wd = new Intl.DateTimeFormat(lang==="he"?"he-IL":"ru-RU",{timeZone:TZ,weekday:"short"}).format(dt);
+  const dm = new Intl.DateTimeFormat(lang==="he"?"he-IL":"ru-RU",{timeZone:TZ,day:"numeric",month:"numeric"}).format(dt);
+  return {wd, dm};
+}
+
+// ================= API (real server) =================
+const API = "https://emily-booking.vercel.app";
+const MKEY="emily_mine_v1";
+const loadMine=()=>{ try{ return JSON.parse(localStorage.getItem(MKEY))||[] }catch{ return [] } };
+const saveMine=(m)=>localStorage.setItem(MKEY, JSON.stringify(m));
+async function fetchAvail(serviceKey){
+  const r = await fetch(`${API}/api/availability?service=${serviceKey}`);
+  if(!r.ok) throw new Error("avail");
+  const d = await r.json();
+  return d.days || [];
+}
+
+// ================= Navigation / language =================
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="he" ? "rtl" : "ltr";
+  document.getElementById("langToggle").textContent = lang==="he" ? "Русский" : "עברית";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  renderAll();
+}
+function showView(name){
+  ["home","services","book","my","admin","photo"].forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("hidden", v!==name);
+  });
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active", b.dataset.nav===name));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.nav)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
+document.getElementById("langToggle").addEventListener("click",()=>{
+  lang = lang==="he" ? "ru" : "he"; localStorage.setItem("emily_lang", lang); applyLang();
+});
+
+// ---- theme (light/dark) ----
+let theme = localStorage.getItem("emily_theme") || "light";
+function applyTheme(){
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("themeToggle").textContent = theme==="dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  theme = theme==="dark" ? "light" : "dark";
+  localStorage.setItem("emily_theme", theme); applyTheme();
+});
+
+// ================= Renders =================
+const PHOTOS = ["assets/gallery/g1.jpg","assets/gallery/g2.jpg","assets/gallery/g3.jpg","assets/gallery/g4.jpg","assets/gallery/g5.jpg","assets/gallery/g6.jpg"];
+function renderGallery(){
+  const g = document.getElementById("gallery"); g.innerHTML="";
+  PHOTOS.forEach(src=>{
+    const d=document.createElement("button"); d.type="button"; d.className="tile";
+    d.innerHTML = `<img src="${src}" alt="Emily nails" loading="lazy">`;
+    d.addEventListener("click",()=>{
+      document.getElementById("photoImg").src = src;
+      showView("photo");
+    });
+    g.appendChild(d);
+  });
+}
+function renderServices(){
+  const c = document.getElementById("serviceCards"); c.innerHTML="";
+  Object.entries(SERVICES).forEach(([key,s])=>{
+    const d=document.createElement("div"); d.className="card";
+    d.innerHTML = `<h3>${svcName(key)}</h3><div class="price">₪${s.price}</div><div class="dur">⏱ ${svcDur(key)}</div>
+      <button class="mini-cta" data-svc="${key}">${t("book_btn")}</button>`;
+    d.querySelector("[data-svc]").addEventListener("click", async ()=>{
+      sel.service=key; sel.date=null; sel.slot=null; sel.days=[]; renderBook(); showView("book");
+      sel.days = await fetchAvail(key).catch(()=>[]); renderDays(); renderSlots();
+    });
+    c.appendChild(d);
+  });
+}
+
+// ---- booking flow ----
+const sel = { service:null, date:null, slot:null, days:[] };
+function renderSvcChips(){
+  const c = document.getElementById("svcChips"); c.innerHTML="";
+  Object.keys(SERVICES).forEach(key=>{
+    const b=document.createElement("button"); b.type="button";
+    b.className="chip"+(sel.service===key?" sel":"");
+    b.innerHTML = `<b>${svcName(key)}</b><span>₪${SERVICES[key].price} · ${svcDur(key)}</span>`;
+    b.addEventListener("click", async ()=>{ sel.service=key; sel.date=null; sel.slot=null; sel.days=[]; renderBook(); sel.days = await fetchAvail(key).catch(()=>[]); renderDays(); renderSlots(); });
+    c.appendChild(b);
+  });
+}
+function renderDays(){
+  const blk = document.getElementById("dayBlock");
+  if(!sel.service){ blk.classList.add("hidden"); return; }
+  blk.classList.remove("hidden");
+  const c = document.getElementById("dayChips"); c.innerHTML="";
+  sel.days.forEach(d=>{
+    const {wd,dm} = fmtDayPill(d.date);
+    const b=document.createElement("button"); b.type="button";
+    b.className="chip daypill"+(sel.date===d.date?" sel":"");
+    b.innerHTML = `<b>${dm}</b><span>${wd}</span>`;
+    b.addEventListener("click",()=>{ sel.date=d.date; sel.slot=null; renderBook(); });
+    c.appendChild(b);
+  });
+}
+function renderSlots(){
+  const blk = document.getElementById("slotBlock"), form = document.getElementById("formBlock");
+  if(!sel.date){ blk.classList.add("hidden"); form.classList.add("hidden"); return; }
+  blk.classList.remove("hidden");
+  const day = sel.days.find(d=>d.date===sel.date);
+  const c = document.getElementById("slotBtns"); c.innerHTML="";
+  if(!day || !day.slots.length){
+    c.innerHTML = `<div class="empty">${t("no_slots")}</div>`;
+  } else {
+    day.slots.forEach(iso=>{
+      const b=document.createElement("button"); b.type="button";
+      b.className="slot"+(sel.slot===iso?" sel":"");
+      b.textContent = fmtTime(iso);
+      b.addEventListener("click",()=>{ sel.slot=iso; renderBook(); });
+      c.appendChild(b);
+    });
+  }
+  form.classList.toggle("hidden", !sel.slot);
+  if(sel.slot){
+    const svc = SERVICES[sel.service];
+    const endIso = new Date(+new Date(sel.slot) + svc.minutes*6e4).toISOString();
+    document.getElementById("selSummary").innerHTML =
+      `<b>${t("your_choice")}</b> ${svcName(sel.service)} · ${fmtDate(sel.slot)} · ${fmtTime(sel.slot)}–${fmtTime(endIso)} · ₪${svc.price}`;
+  }
+}
+function renderBook(){ renderSvcChips(); renderDays(); renderSlots(); }
+
+document.getElementById("bookForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const err = document.getElementById("formErr"); err.textContent="";
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  if(name.length<2){ err.textContent=t("name_err"); return; }
+  if(phone.replace(/\D/g,"").length<9){ err.textContent=t("phone_err"); return; }
+  const svc = SERVICES[sel.service];
+  let resp;
+  try{
+    const r = await fetch(`${API}/api/book`, {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({service: sel.service, start: sel.slot, name, phone, email, lang})});
+    resp = await r.json().catch(()=>({}));
+    if(r.status===409){ err.textContent = t("taken_err"); sel.slot=null; sel.days = await fetchAvail(sel.service).catch(()=>[]); renderBook(); return; }
+    if(!r.ok || !resp.ok){ err.textContent = t("taken_err"); return; }
+  }catch(e2){ err.textContent = t("taken_err"); return; }
+  const bk = { id: resp.id, token: resp.cancelToken, service: resp.service, name, phone, email,
+    start: resp.start, end: resp.end, status:"booked" };
+  const mine = loadMine(); mine.push(bk); saveMine(mine);
+  document.getElementById("bookFlow").classList.add("hidden");
+  const s = document.getElementById("bookSuccess"); s.classList.remove("hidden");
+  s.innerHTML = `<div class="success"><h3>${t("success_t")}</h3>
+    <p><b>${svcName(bk.service)}</b> · ₪${svc.price}</p>
+    <p>${fmtDate(bk.start)} · ${fmtTime(bk.start)}–${fmtTime(bk.end)}</p>
+    <p>${t("success_d")}</p>
+    <p style="margin-top:14px"><button class="btn-ghost" id="againBtn">${t("again_btn")}</button></p></div>`;
+  document.getElementById("againBtn").addEventListener("click",()=>{
+    s.classList.add("hidden"); document.getElementById("bookFlow").classList.remove("hidden");
+    sel.service=null; sel.date=null; sel.slot=null; renderBook();
+  });
+  renderMy(); renderAdmin();
+});
+
+// ---- my bookings ----
+function bookingCard(b, withClient){
+  const off = b.status!=="booked";
+  return `<div class="bk" ${off?'style="opacity:.55"':""}>
+    <div class="info">
+      <div class="when">${fmtDate(b.start)} · ${fmtTime(b.start)}–${fmtTime(b.end)}</div>
+      <div class="what">${svcName(b.service)} · ₪${SERVICES[b.service].price}${withClient?` · ${b.name} · ${b.phone}`:""}</div>
+    </div>
+    <span class="badge ${off?"off":""}">${off?t("st_cancelled"):t("st_booked")}</span>
+    ${off?"":`<button class="btn-danger" data-cancel="${b.id}">${t("cancel_btn")}</button>`}
+  </div>`;
+}
+function wireCancels(root){
+  root.querySelectorAll("[data-cancel]").forEach(btn=>btn.addEventListener("click", async ()=>{
+    const id = Number(btn.dataset.cancel);
+    const code = sessionStorage.getItem("emily_admin_code");
+    try{
+      if(code){
+        await fetch(`${API}/api/admin`, {method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({code, action:"cancel", id})});
+      } else {
+        const mine = loadMine(); const snap = mine.find(x=>x.id===id);
+        if(snap){
+          await fetch(`${API}/api/cancel`, {method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({id, token: snap.token})});
+          snap.status = "cancelled"; saveMine(mine);
+        }
+      }
+    }catch(e){}
+    renderMy(); renderAdmin();
+    if(sel.service){ sel.days = await fetchAvail(sel.service).catch(()=>sel.days); renderDays(); renderSlots(); }
+  }));
+}
+function renderMy(){
+  const list = loadMine().slice().sort((a,b)=>+new Date(a.start)-+new Date(b.start));
+  const el = document.getElementById("myList");
+  el.innerHTML = list.length ? list.map(b=>bookingCard(b,false)).join("") : `<div class="empty">${t("my_empty")}</div>`;
+  wireCancels(el);
+  list.forEach(async (snap)=>{
+    try{
+      const r = await fetch(`${API}/api/booking?id=${snap.id}&token=${encodeURIComponent(snap.token)}`);
+      if(r.ok){
+        const d = await r.json();
+        if(d.status !== snap.status){
+          const mine = loadMine(); const s2 = mine.find(x=>x.id===snap.id);
+          if(s2){ s2.status = d.status; saveMine(mine); renderMy(); }
+        }
+      }
+    }catch(e){}
+  });
+}
+
+// ---- admin ----
+async function renderAdmin(){
+  const panel = document.getElementById("adminPanel"), gate = document.getElementById("adminGate");
+  const code = sessionStorage.getItem("emily_admin_code") || "";
+  panel.classList.toggle("hidden", !code); gate.classList.toggle("hidden", !!code);
+  if(!code) return;
+  const el = document.getElementById("adminList");
+  try{
+    const r = await fetch(`${API}/api/admin?code=${encodeURIComponent(code)}`);
+    if(!r.ok){ sessionStorage.removeItem("emily_admin_code"); renderAdmin(); return; }
+    const d = await r.json();
+    const list = d.bookings || [];
+    el.innerHTML = list.length ? list.map(b=>bookingCard(b,true)).join("") : `<div class="empty">${t("admin_empty")}</div>`;
+    wireCancels(el);
+  }catch(e){ el.innerHTML = `<div class="empty">${t("admin_empty")}</div>`; }
+}
+document.getElementById("adminForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const code = document.getElementById("adminCode").value.trim();
+  const r = await fetch(`${API}/api/admin?code=${encodeURIComponent(code)}`).catch(()=>null);
+  if(r && r.ok){ sessionStorage.setItem("emily_admin_code", code); document.getElementById("adminErr").textContent=""; renderAdmin(); }
+  else document.getElementById("adminErr").textContent = t("code_err");
+});
+
+function renderFooter(){
+  const el = document.getElementById("fServices"); if(!el) return;
+  el.innerHTML = Object.keys(SERVICES).map(key=>
+    `<div class="f-svc"><span>${svcName(key)}</span><span class="f-dots"></span><b>₪${SERVICES[key].price}</b></div>`).join("");
+}
+function renderAll(){ renderGallery(); renderServices(); renderBook(); renderMy(); renderAdmin(); renderFooter(); }
+(function fillBg(){
+  const fill = (el, n) => { if(!el) return; let h = "";
+    for(let i=0;i<n;i++) h += `<span class="${i%2?"alt":""}">Emily</span>`; el.innerHTML = h; };
+  fill(document.getElementById("bgword"), 150);
+  document.querySelectorAll(".pat").forEach(el => fill(el, 110));
+})();
+document.getElementById("photoBack").addEventListener("click",()=>showView("home"));
+applyTheme();
+applyLang();
+</script>
+</body>
+</html>
